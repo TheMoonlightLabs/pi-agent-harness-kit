@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pi-agent-harness-kit"
+version = "1.1.0"
+description = "Zero-dependency Pi-style coding agent harness starter kit: surgical edits, DAG checklists, critic gates, personal tool upgrades, and mid-work inbox pulse."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "mercer"}]
+
+[project.urls]
+Homepage = "https://themoonlightlabs.github.io/pi-agent-harness-kit/"
+Repository = "https://github.com/TheMoonlightLabs/pi-agent-harness-kit"
