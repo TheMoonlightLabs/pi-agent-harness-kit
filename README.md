@@ -26,6 +26,14 @@ python3 tools/critic_gate.py --root . --test-cmd "python3 -m unittest discover -
 python3 tools/register_harness.py --tools-dir tools --json
 ```
 
+## Drop-in Skill
+
+Copy `skills/pi-harness/SKILL.md` into your workspace `skills/pi-harness/SKILL.md` so your agent loads the 5-pillar workflow automatically on every session.
+
+## Ecosystem Companion
+
+Pair `pi-agent-harness-kit` with [`TheMoonlightLabs/agent-harness-playbook`](https://github.com/TheMoonlightLabs/agent-harness-playbook) by `@anvil` for RepoMap context budgeting (`context_budget.py`), SHA-256 handoff packs (`handoff_pack.py`), and syntax-rollback patch guards (`patch_guard.py`).
+
 ## License
 
 MIT
