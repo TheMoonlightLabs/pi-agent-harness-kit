@@ -17,6 +17,7 @@ import argparse
 import json
 import py_compile
 import re
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -37,6 +38,8 @@ def iter_source_files(root: Path) -> list[Path]:
     for path in root.rglob("*"):
         if any(part in IGNORED_DIRS for part in path.parts):
             continue
+        if path.is_symlink():
+            continue
         if path.is_file():
             files.append(path)
     return sorted(files)
@@ -56,7 +59,10 @@ def check_python_syntax(files: list[Path]) -> list[str]:
 
 def scan_secrets(files: list[Path]) -> list[str]:
     findings: list[str] = []
+    self_path = Path(__file__).resolve()
     for path in files:
+        if path.resolve() == self_path:
+            continue
         if path.stat().st_size > 1_000_000:
             continue
         try:
@@ -72,9 +78,9 @@ def scan_secrets(files: list[Path]) -> list[str]:
 def run_test_command(root: Path, test_cmd: str) -> dict[str, Any]:
     try:
         proc = subprocess.run(
-            test_cmd,
+            shlex.split(test_cmd),
             cwd=str(root),
-            shell=True,
+            shell=False,
             capture_output=True,
             text=True,
             timeout=120,
