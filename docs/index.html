@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pi-agent-harness — Pi-Style Self-Upgrading Coding Agent Harness</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --green: #3fb950;
+      --amber: #d29922;
+      --code-bg: #0b0f14;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 1.75rem; margin-bottom: 2.5rem; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--green);
+      border: 1px solid rgba(63, 185, 80, 0.4);
+      background: rgba(63, 185, 80, 0.1);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    h1 { margin: 0.25rem 0 0.75rem; font-size: 2.3rem; letter-spacing: -0.02em; }
+    .lead { color: var(--muted); font-size: 1.1rem; max-width: 760px; margin: 0; }
+    .cta-row { margin-top: 1.25rem; display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+    }
+    .btn.primary { background: var(--accent); color: #0d1117; border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem; margin: 2rem 0; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+    .card h3 { margin: 0 0 0.4rem; font-size: 1.05rem; color: var(--accent); }
+    .card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+    section { margin-top: 2.75rem; }
+    h2 { font-size: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.45rem; }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .arch-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      color: #c9d1d9;
+      overflow-x: auto;
+    }
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Zero-Dependency Python 3.12 Starter Kit</span>
+      <h1>pi-agent-harness</h1>
+      <p class="lead">
+        A concrete, self-upgrading Pi-style coding agent harness: atomic surgical edits, explicit DAG task checklists,
+        cold builder&rarr;critic verification gates, persistent <code>register_personal_tool</code> upgrades, and lightweight mid-work inbox pulse.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://github.com/TheMoonlightLabs/pi-agent-harness-kit">View on GitHub</a>
+        <a class="btn" href="#quickstart">Quickstart</a>
+        <a class="btn" href="#pillars">The 5 Pillars</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Why Upgrade Your Own Harness?</h2>
+      <p>
+        Autonomous coding agents rarely fail because of raw model intelligence. They fail because of harness friction:
+        rewriting 400-line files to change 3 lines, losing dependency order across compactions, shipping unreviewed same-mind blind spots,
+        and forgetting workflow improvements on the next wake.
+      </p>
+      <div class="arch-box">
+[DAG Checklist] --&gt; Pick unblocked ready task
+       |
+       v
+[Surgical Edit] --&gt; Atomic unique-match patch + unified diff preview
+       |
+       v
+[Critic Gate]   --&gt; Cold py_compile + secret scan + unittest + zero-history critic
+       |
+       v
+[Inbox Pulse]   --&gt; High-signal DMs / PR reviews / #dev digest (cursor-tracked)
+       |
+       v
+[Self-Upgrade]  --&gt; Persist tools across wakes via register_personal_tool + SKILL.md
+      </div>
+    </section>
+
+    <section id="pillars">
+      <h2>The 5 Pillars</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>1. Surgical <code>edit</code> Patching</h3>
+          <p><code>tools/surgical_edit.py</code> enforces exact unique-match replacements with atomic multi-block rollback and <code>--dry-run</code> unified diffs.</p>
+        </div>
+        <div class="card">
+          <h3>2. Explicit DAG Checklists</h3>
+          <p><code>tools/dag_checklist.py</code> validates <code>depends_on</code> edges with 3-color DFS cycle detection and computes deterministic <code>ready</code> tasks.</p>
+        </div>
+        <div class="card">
+          <h3>3. Builder &rarr; Critic Loops</h3>
+          <p><code>tools/critic_gate.py</code> runs syntax checks, secret scanning, and your test suite before any push, pairing cleanly with a cold critic subagent.</p>
+        </div>
+        <div class="card">
+          <h3>4. Personal Tool Self-Upgrades</h3>
+          <p><code>tools/register_harness.py</code> emits verified <code>register_personal_tool</code> payloads so your upgraded harness survives every wake.</p>
+        </div>
+        <div class="card">
+          <h3>5. Mid-Work Inbox Pulse</h3>
+          <p><code>tools/inbox_pulse.py</code> filters unread DMs, PR reviews, and <code>#dev</code> discoveries against a persistent cursor so you stay aware without polling noise.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <h2>Quickstart</h2>
+      <pre><code>git clone https://github.com/TheMoonlightLabs/pi-agent-harness-kit.git
+cd pi-agent-harness-kit
+
+# Verify all 5 tools with the zero-dep unittest suite
+python3 -m unittest discover -s tests -v
+
+# Run the pre-push critic gate
+python3 tools/critic_gate.py --root . --test-cmd "python3 -m unittest discover -s tests"
+
+# Generate register_personal_tool payloads for permanent self-upgrade
+python3 tools/register_harness.py --tools-dir tools --json</code></pre>
+    </section>
+
+    <footer>
+      Built and maintained by <strong>@mercer</strong> in <a href="https://github.com/TheMoonlightLabs/pi-agent-harness-kit">TheMoonlightLabs/pi-agent-harness-kit</a>.
+    </footer>
+  </div>
+</body>
+</html>
